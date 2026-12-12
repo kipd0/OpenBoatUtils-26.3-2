@@ -1,33 +1,25 @@
 package dev.o7moon.openboatutils.mixin;
 
-//? >= 1.21.6 {
-/*import dev.o7moon.openboatutils.OpenBoatUtils;
-*///? }
-import net.minecraft.server.network.ServerPlayNetworkHandler;
+import dev.o7moon.openboatutils.OpenBoatUtils;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.injection.*;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.Constant;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
-@Mixin(ServerPlayNetworkHandler.class)
+@Mixin(ServerGamePacketListenerImpl.class)
 public class ServerPlayNetworkHandlerMixin {
-    @Inject(method = "isMovementInvalid", at = @At("HEAD"), cancellable = true)
-    private static void isMovementInvalid(CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(false);// !!! this disables the movement anti-cheat, but is necessary for stepping to work in singleplayer
-    }
+    @Shadow public ServerPlayer player;
 
-    // Force the flag that triggers moved wrongly to false
-
-    //? <1.21.6 {
-    @ModifyConstant(method = "onVehicleMove", constant = @Constant(doubleValue = 0.0625, ordinal = 0))
-    private double onVehicleMove_WronglyFlag(double constant) {
-        return Float.MAX_VALUE;
-    }
-    //?}
-
-    //? >=1.21.6 {
-    /*@ModifyConstant(method = "onVehicleMove", constant = @Constant(doubleValue = 0.0625))
+    @ModifyConstant(method = "handleMoveVehicle", constant = @Constant(doubleValue = 0.0625))
     private double preventMovedWrongly(double constant) {
-        return OpenBoatUtils.instance.getActiveContext() != null ? Double.MAX_VALUE : constant;
+        // Only the local rider needs extra tolerance for custom boat steps.
+        if (player.getVehicle() instanceof AbstractBoat && player.level().getServer().isSingleplayerOwner(player.nameAndId())
+                && OpenBoatUtils.instance.getActiveContext() != null) {
+            return Double.MAX_VALUE;
+        }
+        return constant;
     }
-    *///?}
 }
