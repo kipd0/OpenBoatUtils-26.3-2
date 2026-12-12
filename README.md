@@ -4,6 +4,14 @@
 # OpenBoatUtils
 OpenBoatUtils is a client mod that gives server plugins an interface to modify boat physics. If you want to play with modified physics, you can join servers that support OpenBoatUtils (like `frosthex.com` and `mc.boatlabs.net`, where certain tracks have modified physics), or you can test the mod with commands in singleplayer.
 
+## Minecraft 26.3
+
+Install the mod on the client with Java 25, Fabric Loader 0.20.1 or newer, and Fabric API for Minecraft 26.3. The mod includes commands for the integrated singleplayer server.
+
+Run `./gradlew build` with JDK 25 to compile the mod and run the compatibility tests. The installable JAR is in `build/libs` alongside a separate sources JAR.
+
+Run `./gradlew runClientGameTest` with a graphical display to start Minecraft and test boat movement, scaling, and reset in a temporary singleplayer world.
+
 ## Feature showcase:
 
 (click the thumbnail to open youtube, github wont embed)

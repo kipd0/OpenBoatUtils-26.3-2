@@ -3,12 +3,12 @@
   "id": "openboatutils",
   "version": "${version}",
   "name": "OpenBoatUtils",
-  "description": "",
+  "description": "Allows servers and singleplayer commands to customize boat physics.",
   "authors": ["microwavedram", "o7Moon", "GitHub Contributors"],
   "contact": {},
   "license": "MIT",
   "icon": "assets/openboatutils/OpenBoatUtils_small_square.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "client": [
       "dev.o7moon.openboatutils.client.OpenBoatUtilsClient"
@@ -18,11 +18,12 @@
     ]
   },
   "mixins": [
-    "openboatutils.mixins.json5"
+    "openboatutils.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric": "*",
-    "minecraft": "${minecraft_version_allowed_range}"
+    "fabric-api": "*",
+    "java": ">=25",
+    "minecraft": "${minecraft_version}"
   }
 }
