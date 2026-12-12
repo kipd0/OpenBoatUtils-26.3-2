@@ -6,6 +6,8 @@ OpenBoatUtils is a client mod that gives server plugins an interface to modify b
 
 ## Minecraft 26.2
 
+Sign in to GitHub and open the [latest successful 26.2 build](https://github.com/kipd0/OpenBoatUtils-26.3-2/actions?query=branch%3A26.2+status%3Asuccess+workflow%3A%22Build+OpenBoatUtils%22). Download the OpenBoatUtils JAR under **Artifacts** and put it in your Minecraft `mods` folder.
+
 Install the mod on the client with Java 25, Fabric Loader 0.20.1 or newer, and Fabric API for Minecraft 26.2. The mod includes commands for the integrated singleplayer server.
 
 Run `./gradlew build` with JDK 25 to compile the mod and run the compatibility tests. The installable JAR is in `build/libs` alongside a separate sources JAR.
